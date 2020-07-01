@@ -22,6 +22,3 @@ We have a class named `TwitterJSONTagger` and `tag_one_tweet` is a function inte
 
 # Performance
 ![](https://i.ibb.co/8rj5N20/image.png)
-
-# Author
-[Qiancheng Wu](https://github.com/ChankiWu)
