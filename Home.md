@@ -17,8 +17,20 @@ To infer each tweet releted geo-information, we take strategy as follow:
 + If we do not have coordinate, we would continue to check `location` field in the `user` field, and also infer other information including inferred coordinate from `city.json`, so the  `source` is `user` and `coordinate_source` is `user_location`.
 
 # Usage
-We have a class named `TwitterJSONTagger` and `tag_one_tweet` is a function interface for you to use this module. We take a tweet(json format) as input parameter.
 
+## Introduction
+We have a class named `TwitterJSONTagger` and `tag_one_tweet` is a function interface for you to use this module. We take a tweet(json format) as input parameter. Furthermore, to use our function, just simply call `tagged_tweet = twitter_json_tagger.tag_one_tweet(tweet_data)` and `twitter_json_tagger` is an object of the class. It will return you a tweet json(dictionary) includes a key-value pair called `geo_tag`.
+
+Besides, we have three modes to randomly pick a point from area polygon of city. We have three enum types which are `GEO_CENTER`, `UNIFORM_DISTRIBUTION_RANDOM`, `NORMAL_DISTRIBUTION_RANDOM`. You could pass the type you want as parameter of initialize `TwitterJSONTagger` class and the default one is `UNIFORM_DISTRIBUTION_RANDOM`. For example, the input is `twitter_json_tagger = TwitterJSONTagger(random_mode=RandomMode.GEO_CENTER)`, and the expected output should be `defaultdict(<class 'int'>, {'tweet': 25729, 'geo_tag': 778, 'place': 50, 'coordinate': 1})
+average performance for 100 tweets:  0.024080888326848234 s`. (We use a Twitter dataset which includes 25729 tweets to test.) Note, when you choose the other two random modes, the result may be different due to the randomness. 
+
+## Requirement
++ Python version: 3.6
++ Required packages: [pygeoj](https://pypi.org/project/PyGeoj/ "pygeoj"), [shapely](https://pypi.org/project/Shapely/ "shapely"). (Please refer to `requirements.txt` for more information)
++ Prepared json file: `city.json`, `us_state_abbrev.json`.
+
+## How to run
+`python geo_tag.py` under the directory `geo_tag` folder.
 
 # Performance
 ![](https://i.ibb.co/8rj5N20/image.png)
