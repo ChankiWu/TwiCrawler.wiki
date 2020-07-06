@@ -30,7 +30,7 @@ average performance for 100 tweets:  0.024080888326848234 s`. (We use a Twitter 
 + Prepared json file: `city.json`, `us_state_abbrev.json`.
 
 ## How to run
-`python geo_tag.py` under the directory `geo_tag` folder.
+Run command in terminal `python geo_tag.py` under the directory `geo_tag` folder.
 
 # Performance
 ![](https://i.ibb.co/8rj5N20/image.png)
